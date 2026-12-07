@@ -1,0 +1,30 @@
+# Arquitetura técnica aprovada — E07
+## Decisão
+HTML semântico, CSS modular e JavaScript nativo (ES modules), SVG, JSON e PDF. Site estático multipágina, sem backend, banco, cadastro, painel, geolocalização, rastreamento das respostas ou APIs pagas. Astro pode centralizar templates e React componentes, mas acrescentam toolchain/dependências sem benefício necessário ao MVP. A escolha atende escopo e experiência estudantil; não implica reduzir fidelidade visual. Sem código nesta etapa.
+## Estrutura futura
+- public/index.html: entrada
+- public/pages/: aprenda.html, mapa.html, agir.html, orientacoes.html (seleção por parâmetros validados ou links), checklist.html, quiz.html, faq.html, guia.html, contatos.html, fontes.html
+- public/css/: tokens.css, base.css, components.css, layout.css e estilos específicos
+- public/js/: módulos comuns (menu, navegação, acessibilidade), enos.js, mapa.js, orientacoes.js, checklist.js, quiz.js, faq.js; funções puras de regras separadas de DOM.
+- public/data/: fontes.json, conteudo.json, regioes.json, orientacoes.json, checklist.json, quiz.json, faq.json, contatos.json; somente material verificado para publicação.
+- public/assets/: images, icons, maps, documents, fonts, créditos/licenças.
+- docs e referências ficam fora de public; documentação viva na raiz. PROTOTIPOS é referência, não mídia publicável.
+- Cabeçalho e rodapé semânticos presentes em cada página para que a ajuda esteja acessível mesmo se JS falhar; centralizar CSS e comportamento; verificar consistência de links entre páginas. Nenhum gerador obrigatório; se manutenção exigir gerador simples, propor antes de mudar stack.
+## Contratos de dados planejados
+IDs estáveis não dependem do texto; referências por sourceIds; validar integridade. Fonte: id, instituição, título, URL, publicação, consulta, revisão, validade (quando aplicável), estado editorial. Conteúdo: id, título, resumo, blocos, alt, sourceIds, revisão, estado. Somente estado aprovado é elegível para publicação; se atualização vencida, identificar indisponibilidade sem inventar dado.
+Região: id (norte, nordeste, centro-oeste, sudeste, sul; SC como detalhe), nome, svgId válido, impactos possíveis, cuidados por situação, links oficiais, sourceIds e revisão; não associar cor a risco.
+Orientação: id, evento, fase antes/durante/depois, passos curtos, fontes, links. Contato: id, órgão, abrangência, finalidade, telefone/link verificado, fonte e revisão.
+Checklist: perguntas (id, tipo, opções com IDs e não sei), regras (condições declarativas sobre IDs, itemIds), ações (id, categoria, texto, fontes, links). Regras puras, sem eval, união por ID e ordem estável, incluir ações comuns; não sei não significa ausência de risco. Respostas e marcações somente em memória, reset e revisão; imprimir/salvar voluntariamente via navegador se autorizado; sem localStorage/sessionStorage, cookies, envio ou banco. Não pedir endereço, diagnóstico ou nome. Não classificar risco. Ver perguntas e regras do Prompt Mestre seção F04, prevalecendo decisão sem persistência.
+Quiz: id, cenário, imagem/alt, alternativas com ID, correta, feedback explicativo, sourceIds; progresso e reinício sem pontuação competitiva ou cronômetro. FAQ: id, categoria, pergunta, resposta concisa, links e fontes. PDF: caminho existente local, versão, autoria, fontes, revisão, tamanho.
+## Navegação e resiliência
+Links relativos testados por HTTP, não file://; caminhos consistentes e sem duplicações de raiz. Mapa, checklist e quiz suportam teclado e toque; fallback textual e avisos de erro sem dados fictícios; central de ajuda sempre disponível. Sem JS, exibir conteúdo essencial, contatos e download por HTML; não depender de JSON para acesso urgente. Evitar inserir dados via HTML não sanitizado; tratar ausência/erro de dados, links quebrados e parâmetros inválidos.
+## Ambiente e publicação
+VS Code + servidor HTTP local (Live Server abrindo public/index.html ou python -m http.server 8000 executado dentro de public se Python instalado). GitHub: conteúdo de Alem-do-Clima na raiz do repositório. Vercel: root do repositório, preset Other, build desativado/vazio, output public; conferir public/index.html, caminhos das páginas, preview e produção. Documentação oficial: https://vercel.com/docs/builds/configure-a-build . Sem instalação de dependências obrigatória. Não versionar credenciais, .git interno, .env, node_modules, ZIPs históricos duplicados ou logs; manter ZIPs locais. Não publicar sem testes e autorização.
+## Incrementos aprovados
+I01 estrutura, tokens, navegação, página inicial, recursos gráficos correspondentes; I02 educação (ENOS, história, boletins datados, saúde e monitoramento); I03 mapa com 5 regiões, SC, cuidados e fontes; I04 emergência por eventos, antes/durante/depois, canais oficiais acessíveis (contatos essenciais já nesta entrega); I05 checklist; I06 quiz e FAQ; I07 PDF e diretório completo de contatos; I08 revisão integrada, acessibilidade, desempenho e conteúdo. Cada incremento preserva os anteriores, atualiza documentação, entrega ZIP integral e aguarda aceitação; commit somente após validação.
+## Testes futuros
+Servidor HTTP, páginas e links sem 404, console sem erros, layout 320/375/768/1024/1440 px, teclado e foco, contraste, movimento reduzido, alternativas textuais, acesso de emergência direto, verificação de fonte/data, cinco regiões, SC, checklist perfis variados/indefinido/reset/deduplicação/privacidade, quiz feedback e reinício, FAQ, PDF legível, contatos sem fazer chamadas, QR somente após URL pública validada. Registrar ambiente, resultado real, falhas e pendências. Nada testado como software até existir código.
+
+
+## Autorização de continuidade — I01-v011
+A equipe autorizou o Claude a conduzir I02–I08 diretamente, sem revisão intermediária no ChatGPT. CONTINUIDADE.md e INCREMENTO-I02.md a INCREMENTO-I08.md prevalecem sobre instruções anteriores de aguardar autorização por incremento. Mantêm-se escopo, testes reais, checkpoints ZIP integrais, revisão editorial humana de orientação sensível e autorização final de publicação. Código I01 intacto. Próximo incremento I02.
